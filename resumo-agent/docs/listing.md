@@ -40,4 +40,4 @@ Accepts pasted text, UTF-8 TXT or Markdown, DOCX body text and text PDFs. Requir
 
 ## Seller fields
 
-Suggested one-time price USD 9.99, subject to owner approval. Primary category HR & Recruiting. Tags: resume review, job match, ATS, career coaching, resume tailoring. Release 1.0.0. Use the synthetic request and full result in example.md for the demonstration.
+Suggested one-time price USD 9.99, subject to owner approval. Primary category HR & Recruiting. Tags: resume review, job match, ATS, career coaching, resume tailoring. Release 1.0.1. Use the synthetic request and full result in example.md for the demonstration.

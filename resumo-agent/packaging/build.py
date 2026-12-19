@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "resumo-career-intelligence"
 FILES = ("CHANGELOG.md", "LICENSE", "README.md", "SKILL.md", "references/assessment.md",
          "references/discovery.md", "references/reports.md", "scripts/listings.py", "scripts/resumo.py")
-NAME = "resumo-agent-v1.0.0.zip"
+NAME = "resumo-agent-v1.0.1.zip"
 
 
 def frontmatter(text):

@@ -15,6 +15,7 @@ import sys
 import tempfile
 from xml.etree import ElementTree as ET
 from zipfile import BadZipFile, ZipFile
+from zlib import error as CompressionError
 
 LIMIT = 10 * 1024 * 1024
 TEXT_LIMIT = 200_000
@@ -37,6 +38,8 @@ DISCLAIMER = "ATS readability estimates text parsing readiness. Employers use di
 def local_name(value):
     if not re.fullmatch(r"[\w][\w .-]{0,110}", value) or value.endswith((".", " ")):
         raise ValueError("Use a plain filename in the authorized working directory.")
+    if re.fullmatch(r"CON|PRN|AUX|NUL|(?:COM|LPT)[1-9¹²³]", value.split(".", 1)[0].rstrip().upper()):
+        raise ValueError("Use a regular filename rather than a reserved device name.")
     return Path(value)
 
 
@@ -44,7 +47,7 @@ def read_bytes(name):
     path = local_name(name)
     if path.is_symlink() or not path.is_file():
         raise ValueError("Input must be a regular local file.")
-    with os.fdopen(os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)), "rb") as f:
+    with os.fdopen(os.open(path, os.O_RDONLY | getattr(os, "O_BINARY", 0) | getattr(os, "O_NOFOLLOW", 0)), "rb") as f:
         info = os.fstat(f.fileno())
         if not stat.S_ISREG(info.st_mode) or info.st_size > LIMIT:
             raise ValueError("File exceeds the 10 MiB limit or is not regular.")
@@ -65,15 +68,15 @@ def extract(name):
             if len(parts) != 1 or parts[0].file_size > 2_000_000:
                 raise ValueError("DOCX body missing, ambiguous or too large.")
             xml = archive.read(parts[0]).decode("utf-8-sig")
-            if "<!" in xml or "\x00" in xml:
+            if "<!DOCTYPE" in xml or "<!ENTITY" in xml or "\x00" in xml:
                 raise ValueError("Unsupported XML declaration in DOCX.")
             root = ET.fromstring(xml)
             ns = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
             if root.tag != ns + "document":
                 raise ValueError("Invalid Word document.")
-            tokens = {ns + "tab": "\t", ns + "br": "\n"}
-            text = "\n".join("".join((n.text or "") if n.tag == ns + "t" else tokens.get(n.tag, "")
-                                     for n in p.iter()) for p in root.iter(ns + "p"))
+            tokens = {ns + "p": "\n", ns + "tab": "\t", ns + "br": "\n"}
+            text = "".join((n.text or "") if n.tag == ns + "t" else tokens.get(n.tag, "")
+                           for n in root.iter())
     elif suffix == ".pdf":
         if not data.startswith(b"%PDF-") or not shutil.which("pdftotext"):
             raise ValueError("Provide a text PDF and local pdftotext, or supply extracted text.")
@@ -291,11 +294,16 @@ def main():
     parser.add_argument("--job")
     parser.add_argument("--title", default="")
     parser.add_argument("--review")
-    parser.add_argument("--format", choices=["json", "md", "html", "pdf"], default="json")
+    parser.add_argument("--format", choices=["json", "md", "html", "pdf"])
     parser.add_argument("--out", help="New filename in the current private workspace.")
     args = parser.parse_args()
     if (args.mode == "job") != bool(args.job):
         parser.error("Job mode requires --job. Other modes accept only a resume.")
+    if args.mode == "extract" and (args.format or args.review or args.title):
+        parser.error("Extraction produces plain text. Review, format and title options require scoring.")
+    args.format = args.format or "json"
+    if args.format == "pdf" and not args.out:
+        parser.error("Supply a new .pdf filename with --out.")
     if len(args.title) > 255:
         parser.error("Title exceeds 255 characters.")
     text = extract(args.resume)
@@ -321,8 +329,6 @@ def main():
         if Path(args.out).suffix.lower() != suffix:
             raise ValueError("Output extension must match the selected format.")
         save(args.out, data)
-    elif suffix == ".pdf":
-        raise ValueError("Supply a new .pdf filename with --out.")
     else:
         sys.stdout.buffer.write(data)
 
@@ -330,7 +336,7 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (OSError, ValueError, KeyError, BadZipFile, ET.ParseError, subprocess.SubprocessError,
+    except (OSError, ValueError, KeyError, BadZipFile, CompressionError, ET.ParseError, subprocess.SubprocessError,
             RuntimeError, NotImplementedError, RecursionError) as exc:
         message = str(exc) if type(exc) is ValueError else "Check file type, text encoding, local software and destination."
         sys.exit("Resumo could not complete the request. " + message)

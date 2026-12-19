@@ -12,7 +12,7 @@ def canonical(link):
         raise ValueError("Expected a public http(s) job link")
     query = [(k, v) for k, v in parse_qsl(url.query, keep_blank_values=True)
              if not k.lower().startswith("utm_") and k.lower() not in ("gclid", "fbclid")]
-    return urlunsplit((url.scheme, url.netloc.lower(), url.path, urlencode(query), ""))
+    return urlunsplit((url.scheme, url.netloc.lower(), url.path, urlencode(query), url.fragment))
 
 
 def rank(batch):

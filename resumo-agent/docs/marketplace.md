@@ -13,7 +13,7 @@
 ## Website submission
 
 1. Owner reviews LICENSE and the visible rubrics/scripts, confirms the seller has distribution rights, and approves final pricing and terms. If approved terms change any packaged file, rebuild and rerun the suite.
-2. In the resumo-agent directory run `python3 -m unittest discover -s tests -v` and `python3 packaging/build.py`. Verify the checksum from the dist directory with `sha256sum -c resumo-agent-v1.0.0.zip.sha256` or the platform equivalent.
+2. In the resumo-agent directory run `python3 -m unittest discover -s tests -v` and `python3 packaging/build.py`. Verify the checksum from the dist directory with `sha256sum -c resumo-agent-v1.0.1.zip.sha256` or the platform equivalent.
 3. With explicit authorization, sign into the seller account, connect the payout method for a paid listing, then open the [submission form](https://www.agensi.io/dashboard/submit). Upload only the versioned ZIP. Keep the checksum and audit in release records.
 4. Copy buyer-facing fields from listing.md. Choose HR & Recruiting, one-time pricing and the owner-approved amount. Review detected file/local-execution permissions. Leave external tools empty for this release. Remove any automatically added provider that has no verified contract.
 5. Inspect desktop and mobile previews, licensing, limitations, example and permissions. Resolve form validation and duplicate-name checks. Submit for review only with explicit authorization. Record the review outcome before advertising availability.

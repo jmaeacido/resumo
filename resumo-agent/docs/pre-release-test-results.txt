@@ -1,0 +1,20 @@
+test_clamp (test_release.Release.test_clamp) ... ok
+test_discovery_contract_and_fallback (test_release.Release.test_discovery_contract_and_fallback) ... ok
+test_distinct_fragment_jobs (test_release.Release.test_distinct_fragment_jobs) ... ok
+test_docx (test_release.Release.test_docx) ... ok
+test_docx_comment_and_nested_text (test_release.Release.test_docx_comment_and_nested_text) ... ok
+test_inert_output (test_release.Release.test_inert_output) ... ok
+test_malformed_sources (test_release.Release.test_malformed_sources) ... ok
+test_modes_and_weights (test_release.Release.test_modes_and_weights) ... ok
+test_package (test_release.Release.test_package) ... ok
+test_path_and_overwrite (test_release.Release.test_path_and_overwrite) ... ok
+test_pdf_round_trip (test_release.Release.test_pdf_round_trip) ... ok
+test_php_parity (test_release.Release.test_php_parity) ... ok
+test_portable_filenames_and_extraction_options (test_release.Release.test_portable_filenames_and_extraction_options) ... ok
+test_review (test_release.Release.test_review) ... ok
+test_synthetic_edit_and_untrusted_sources (test_release.Release.test_synthetic_edit_and_untrusted_sources) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 5.618s
+
+OK
