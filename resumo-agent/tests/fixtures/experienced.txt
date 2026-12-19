@@ -1,0 +1,14 @@
+Morgan Example
+morgan@example.invalid
+Summary
+Support analyst working on reporting workflows.
+Skills
+SQL, Python, Excel and Git
+Experience
+- Developed weekly SQL reports.
+- Automated inventory reconciliation and reduced review time by 20%.
+- Supported 12 staff members during rollout.
+Education
+Bachelor of Arts
+Projects
+Volunteer reporting dashboard

@@ -1,0 +1,2 @@
+Required: Python, SQL and Docker. Develop reporting workflows and support deployments.
+Preferred: Kubernetes certification.
